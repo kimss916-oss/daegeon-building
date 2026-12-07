@@ -94,12 +94,9 @@ body {
   font-size: 13px;
   white-space: nowrap;
 }
-.app-header #finance { display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0; }
-.finance-eye { position:relative;display:block;width:24px;height:24px; }
-.finance-eye::before { content:"";position:absolute;inset:4px;border:2px solid currentColor;border-radius:72% 0;transform:rotate(45deg); }
-.finance-eye::after { content:"";position:absolute;width:6px;height:6px;top:9px;left:9px;border-radius:50%;background:currentColor; }
-.finance-eye i { position:absolute;top:11px;left:-1px;width:26px;height:2px;border-radius:2px;background:currentColor;transform:rotate(42deg);box-shadow:0 -2px 0 #244d3e;z-index:1; }
-#finance[aria-pressed="true"] .finance-eye i { display:none; }
+.app-header #finance { display:grid;place-items:center;flex:none;min-width:48px;min-height:44px;padding:0 7px; }
+.finance-label { position:relative;display:inline-block;font-weight:700; }
+#finance[aria-pressed="false"] .finance-label::after { content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;border-radius:1px;background:currentColor;transform:rotate(-28deg);box-shadow:0 1px 0 #244d3e; }
 .app-header #finance[aria-pressed="true"]{background:#e2efdf;color:var(--green-deep);border-color:#e2efdf}
 main {
   max-width: var(--frame);
@@ -240,7 +237,7 @@ dialog button{margin-block:3px}
   #nav button{padding-inline:4px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.6</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-eye" aria-hidden="true"><i></i></span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login"><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">로그인 준비 중…</p><div id="app" hidden><section class="welcome"><h2 id="welcome"></h2><button id="refresh">현황 새로고침</button></section><section id="summary" hidden><h2>호실 현황</h2><div id="stats"></div></section><section id="building" hidden><h2>층별 현황</h2><div id="floors"></div><small>녹색: 임대·사용 중 / 황색: 철거 중 / 회색: 공실</small></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 열람 PIN 인증 후 조회할 수 있습니다.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>전체 메뉴</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
+</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.8</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login"><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">로그인 준비 중…</p><div id="app" hidden><section class="welcome"><h2 id="welcome"></h2><button id="refresh">현황 새로고침</button></section><section id="summary" hidden><h2>호실 현황</h2><div id="stats"></div></section><section id="building" hidden><h2>층별 현황</h2><div id="floors"></div><small>녹색: 임대·사용 중 / 황색: 철거 중 / 회색: 공실</small></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 열람 PIN 인증 후 조회할 수 있습니다.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>전체 메뉴</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
 <button type="button" data-operation="statement">월말 정산</button>
 <button type="button" data-operation="contracts">계약 현황</button>
 <button type="button" data-operation="maintenance">시설·공사</button>
@@ -312,7 +309,15 @@ async function apiRaw(action, extra = {}) {
 }
 async function api(action,extra={}){
   if(!['home.get','room.get','room.finance'].includes(action)){
-    const result=await apiRaw(action,extra);
+    let result;
+    try{result=await apiRaw(action,extra);}
+    catch(error){
+      const financeWrites=['receipt.save','receipt.cancel','receipt.advance.save','billing.adjust',
+        'contract.registration.save','contract.terms.save','operations.vacancy.save','operations.maintenance.add'];
+      if(financeWrites.includes(action)&&extra.grant&&extra.grant===financeGrant&&reopenFinanceFor(error,null))
+        status('금액 인증 후 저장 내용을 다시 확인해 주세요.');
+      throw error;
+    }
     if(!['challenge','session','finance.status'].includes(action))dgClearReadCache();
     return result;
   }
@@ -334,7 +339,7 @@ async function prepare(){status('로그인 준비 중…');const r=await api('ch
 $('retry').onclick=()=>run(prepare);$('refresh').onclick=()=>run(async()=>{dgClearReadCache();await load()});$('out').onclick=()=>run(async()=>{financeHide();await api('logout');clear();await prepare()});$('closeDetail').onclick=closeRoom;function selectNav(id){for(const n of ['homeNav','roomNav','receiptNav','moreNav'])$(n).removeAttribute('aria-current');$(id).setAttribute('aria-current','page')}
 $('homeNav').onclick=()=>{closeRoom();selectNav('homeNav');$('more').hidden=true;window.scrollTo(0,0)};$('roomNav').onclick=()=>{selectNav('roomNav');$('more').hidden=true;$('building').scrollIntoView()};$('moreNav').onclick=()=>{closeRoom();selectNav('moreNav');$('summary').hidden=true;$('building').hidden=true;$('more').hidden=false;window.scrollTo(0,0)};window.addEventListener('load',()=>run(async()=>{token=stored();if(token){try{await load();return}catch(e){if(!['SESSION','DENIED'].includes(e.code))throw e;clear()}}await prepare()}));
 
-let financeGrant='',financeSetup=false,financeBusy=false,financeEpoch=0;
+let financeGrant='',financeSetup=false,financeBusy=false,financeEpoch=0,financeContinuation=null;
 function setFinanceButton(visible){
  const button=$('finance');
  button.setAttribute('aria-pressed',String(visible));
@@ -343,6 +348,7 @@ function setFinanceButton(visible){
 function financeHide(){
  dgClearReadCache();
  financeGrant='';
+ financeContinuation=null;
  financeEpoch++;
  setFinanceButton(false);
  document.dispatchEvent(new Event('dg:finance-hidden'));
@@ -352,10 +358,25 @@ function financeHide(){
  if(currentRoom)showRoomLocked();
  document.querySelectorAll('[data-finance-value]').forEach(n=>n.textContent='•••••• 원');
 }
-function financeClose(){ $('pin').value='';$('pinConfirm').value='';if($('pinDialog').open)$('pinDialog').close();}
-async function openFinancePin(){
+function financeClose(){
+ financeContinuation=null;
+ $('pin').value='';$('pinConfirm').value='';
+ if($('pinDialog').open)$('pinDialog').close();
+}
+function withFinancePin(action){
+ if(financeGrant)return action();
+ return openFinancePin(action);
+}
+function reopenFinanceFor(error,action){
+ if(error.code!=='FIN_LOCKED')return false;
+ financeHide();
+ openFinancePin(action);
+ return true;
+}
+async function openFinancePin(action=null){
  const dialog=$('pinDialog');
  if(financeBusy||financeGrant||dialog.open||!token)return;
+ financeContinuation=action;
  financeBusy=true;
  const epoch=financeEpoch;
  $('pinTitle').textContent='금액 열람 인증';
@@ -391,13 +412,25 @@ $('finance').onclick=async()=>{
  finally{financeBusy=false;}
 };
 $('pinCancel').onclick=financeClose;
-$('pinDialog').addEventListener('close',()=>{$('pin').value='';$('pinConfirm').value='';});
+$('pinDialog').addEventListener('close',()=>{if(!$('pinDialog').open){financeContinuation=null;$('pin').value='';$('pinConfirm').value='';}});
 function validateFinancePin(pin,confirm,setup){if(!/^\d{6}$/.test(pin))return 'PIN은 숫자 6자리로 입력해 주세요.';if(setup&&pin!==confirm)return 'PIN이 일치하지 않습니다. 입력값을 확인해 주세요.';if(setup&&(/^(\d)\1{5}$/.test(pin)||['123456','654321','012345'].includes(pin)))return '너무 단순한 PIN입니다. 다른 숫자 6자리를 입력해 주세요.';return '';}
-$('pinForm').onsubmit=async e=>{e.preventDefault();if(financeBusy)return;financeBusy=true;$('pinSubmit').disabled=true;$('pinCancel').disabled=true;const epoch=financeEpoch;try{const pin=$('pin').value;const validation=validateFinancePin(pin,$('pinConfirm').value,financeSetup);if(validation){$('pinMessage').textContent=validation;return;}if(financeSetup){await api('finance.setup',{pin,confirm:$('pinConfirm').value});financeSetup=false;$('confirmLabel').hidden=true;$('pinConfirm').required=false;}const r=await api('finance.unlock',{pin});if(epoch!==financeEpoch||!$('pinDialog').open){await api('finance.lock');return;}financeGrant=r.grant;setFinanceButton(true);financeClose();if(currentRoom)loadRoomMoney();document.dispatchEvent(new Event('dg:finance-visible'));}catch(e){$('pinMessage').textContent=e.code==='PIN_INCORRECT'?'PIN이 올바르지 않습니다. 입력값을 확인해 주세요.':e.message;$('pin').value='';$('pinConfirm').value='';}finally{financeBusy=false;$('pinSubmit').disabled=false;$('pinCancel').disabled=false}};
+$('pinForm').onsubmit=async e=>{e.preventDefault();if(financeBusy)return;financeBusy=true;$('pinSubmit').disabled=true;$('pinCancel').disabled=true;const epoch=financeEpoch;try{const pin=$('pin').value;const validation=validateFinancePin(pin,$('pinConfirm').value,financeSetup);if(validation){$('pinMessage').textContent=validation;return;}if(financeSetup){await api('finance.setup',{pin,confirm:$('pinConfirm').value});financeSetup=false;$('confirmLabel').hidden=true;$('pinConfirm').required=false;}const r=await api('finance.unlock',{pin});if(epoch!==financeEpoch||!$('pinDialog').open){await api('finance.lock');return;}financeGrant=r.grant;setFinanceButton(true);
+ const next=financeContinuation,granted=r.grant;
+ financeClose();
+ if(next)Promise.resolve().then(()=>{if(financeGrant===granted)return next();}).catch(error=>status(error.message));
+ else{if(currentRoom)loadRoomMoney();document.dispatchEvent(new Event('dg:finance-visible'));}}catch(e){$('pinMessage').textContent=e.code==='PIN_INCORRECT'?'PIN이 올바르지 않습니다. 입력값을 확인해 주세요.':e.message;$('pin').value='';$('pinConfirm').value='';}finally{financeBusy=false;$('pinSubmit').disabled=false;$('pinCancel').disabled=false}};
 
 let currentRoom='',roomEpoch=0,roomContractAllowed=false;
 function closeRoom(){resetTerms();roomEpoch++;currentRoom='';roomContractAllowed=false;$('detail').hidden=true;for(const id of ['roomInfo','roomContract','roomMoney','roomStatus'])$(id).replaceChildren();}
-function showRoomLocked(){$('roomMoney').replaceChildren();if(roomContractAllowed)$('roomMoney').append(el('p','금액 숨김 · 상단 버튼으로 열람 인증'));}
+function showRoomLocked(){
+ const box=$('roomMoney');box.replaceChildren();
+ if(!roomContractAllowed)return;
+ const no=currentRoom,epoch=roomEpoch;
+ const button=el('button','금액 열람');
+ button.type='button';
+ button.onclick=()=>withFinancePin(()=>{if(currentRoom===no&&roomEpoch===epoch)loadRoomMoney();});
+ box.append(button);
+}
 function formatRoomArea(area){if(area==null||area==='')return '';const n=Number(area);return Number.isFinite(n)&&n>=0?`${n.toLocaleString('ko-KR')}㎡ (${(n*0.3025).toFixed(2)}평)`:'면적 미확인';}
 function roomField(parent,label,value){const n=el('p');n.append(el('span',label),el('strong',value));parent.append(n);}
 function elapsedLease(start,today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})){if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||start>today)return '미확인';const [y,m,d]=start.split('-').map(Number),[Y,M,D]=today.split('-').map(Number);let n=(Y-y)*12+M-m-(D<d?1:0);return n<0?'미확인':`${Math.floor(n/12)}년 ${n%12}개월`;}
@@ -412,8 +445,62 @@ async function readRoomDetail(no,grant){
 async function openRoom(no){closeRoom();currentRoom=no;const epoch=roomEpoch;$('roomTitle').textContent=no+'호';$('detail').hidden=false;$('roomStatus').textContent='상세 조회 중…';$('detail').scrollIntoView({block:'nearest'});try{const grantAtStart=financeGrant,feAtStart=financeEpoch;const room=await readRoomDetail(no,grantAtStart);const v=room.data;if(epoch!==roomEpoch)return;$('roomInfo').textContent=[v.business||'공실',labels[v.status]||'미확인',v.area==null?'':formatRoomArea(v.area)].filter(Boolean).join(' · ');const c=v.contract,box=$('roomContract');box.className='room-data';if(c){roomField(box,'최초 계약일',c.firstStart||c.start||'미확인');if(c.firstStart||c.start)roomField(box,'경과 임대기간',elapsedLease(c.firstStart||c.start));if(c.firstStart&&c.firstStart!==c.start)roomField(box,'현재 계약 시작일',c.start);if(c.previousEnd)roomField(box,'기존 계약 만료일',c.previousEnd);roomField(box,'현재 계약 만료일',c.end||'미정 / 계속 사용');if(c.type==='AUTO_RENEWAL')roomField(box,'계약 구분','자동연장');else if(c.type==='RENEWAL')roomField(box,'계약 구분','재계약');if(c.history?.length>1){const hist=el('details');hist.append(el('summary','계약 이력'));for(const x of c.history){roomField(hist,'계약기간',(x.start||'미확인')+' ~ '+(x.end||'미정'));for(const y of x.renewals)roomField(hist,'연장',y.previousEnd+' → '+y.end);}box.append(hist);}if(Array.isArray(c.renewals)&&c.renewals.length){const history=el('details');history.append(el('summary','계약 연장 이력'));for(const r of c.renewals)roomField(history,'연장 만료일',r.previousEnd+' → '+r.end);box.append(history);}roomField(box,'계약 호실',c.rooms.join(', '));roomContractAllowed=true;const edit=el('button','임차인·계약 관리');edit.onclick=()=>openContractEdit(no);box.append(edit);showRoomLocked();if(grantAtStart===financeGrant&&feAtStart===financeEpoch){
  if(room.includesMoney)loadRoomMoney(v);
  else if(room.financeError?.code==='FIN_LOCKED')financeHide();
-}else if(financeGrant)loadRoomMoney();}else if(!v.contractAllowed)box.textContent='계약 조회 권한 없음';if(v.contractAllowed&&(c||v.status==='VACANT')){const b=el('button',c?'재계약 등록':'신규 계약 등록');b.onclick=()=>openRegistration(no);box.append(b);}$('roomStatus').textContent=room.financeError&&grantAtStart===financeGrant&&feAtStart===financeEpoch?room.financeError.message:'';}catch(e){if(epoch===roomEpoch)$('roomStatus').textContent=e.message;}}
-async function loadRoomMoney(preloaded){if(!currentRoom||!roomContractAllowed||!financeGrant)return;const epoch=roomEpoch,fe=financeEpoch,grant=financeGrant,no=currentRoom;try{const v=preloaded||await api('room.finance',{room:no,grant});if(epoch!==roomEpoch||fe!==financeEpoch||grant!==financeGrant)return;const box=$('roomMoney');box.replaceChildren();box.className='room-data';if(!v.finance){box.textContent='확인된 계약 금액 없음';return;}const tb=el('button','임대조건 변경·이력');tb.onclick=()=>openTerms(v.contract.id);box.append(tb);const f=v.finance,fmt=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR')+'원';const suffix=v.contract.rooms.length>1?' (계약 전체)':'';roomField(box,'보증금'+suffix,fmt(f.deposit));roomField(box,'월 임대료'+suffix,fmt(f.rent));roomField(box,'관리비',f.feeEnabled===false?'면제':fmt(f.fee));if(f.vat)roomField(box,'부가세 조건',f.vat);if(v.contract.rooms.length>1)box.append(el('p','복수 호실 계약 전체 금액입니다. 호실별 합산 금지.'));}catch(e){if(epoch!==roomEpoch||fe!==financeEpoch)return;if(e.code==='FIN_LOCKED')financeHide();$('roomStatus').textContent=e.message;}}
+}else if(financeGrant)loadRoomMoney();}else if(v.contractAllowed&&v.status==='VACANT'){
+  roomContractAllowed=true;
+  showRoomLocked();
+  if(financeGrant)loadRoomMoney(room.includesMoney&&grantAtStart===financeGrant&&feAtStart===financeEpoch?v:undefined);
+}else if(!v.contractAllowed)box.textContent='계약 조회 권한 없음';if(v.contractAllowed&&(c||v.status==='VACANT')){const b=el('button',c?'재계약 등록':'신규 계약 등록');b.onclick=()=>openRegistration(no);box.append(b);}$('roomStatus').textContent=room.financeError&&grantAtStart===financeGrant&&feAtStart===financeEpoch?room.financeError.message:'';}catch(e){if(epoch===roomEpoch)$('roomStatus').textContent=e.message;}}
+async function loadVacancyTerms(no,epoch,fe,grant){
+ const current=()=>epoch===roomEpoch&&fe===financeEpoch&&grant===financeGrant&&currentRoom===no;
+ const box=$('roomMoney');
+ box.textContent='예상 임대조건 조회 중…';
+ const result=await apiRaw('operations.vacancy.get',{room:no,grant});
+ if(!current())return;
+ box.replaceChildren(el('h3','다음 임대 예상 조건'));
+ const money=value=>value==null?'미등록':Number(value).toLocaleString('ko-KR')+'원';
+ roomField(box,'예상 보증금',money(result.deposit));
+ roomField(box,'예상 월 임대료',money(result.rent));
+ if(!result.writable)return;
+ const editor=el('details',undefined,'operations-group');
+ editor.append(el('summary','예상 임대조건 설정'));
+ const form=el('form',undefined,'operations-form');
+ function amountField(label,value){
+  const wrapper=el('label',label),input=el('input');
+  input.type='number';input.min='0';input.step='1';input.inputMode='numeric';
+  input.value=value==null?'':String(value);
+  wrapper.append(input);form.append(wrapper);return input;
+ }
+ const deposit=amountField('예상 보증금 (원)',result.deposit);
+ const rent=amountField('예상 월 임대료 (원)',result.rent);
+ const submit=el('button','예상 조건 저장');
+ submit.type='submit';
+ const feedback=el('div');feedback.setAttribute('role','status');
+ form.append(submit,feedback);editor.append(form);box.append(editor);
+ let pending=null;
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(!current()||submit.disabled)return;
+  const payload={room:no,grant,version:result.version,deposit:deposit.value===''?null:Number(deposit.value),
+    rent:rent.value===''?null:Number(rent.value)};
+  const key=JSON.stringify(payload);
+  if(pending&&pending.key!==key){feedback.textContent='이전 저장 결과를 확인하려면 호실을 다시 열어 주세요.';return;}
+  if(!pending)pending={key,id:crypto.randomUUID()};
+  submit.disabled=true;
+  try{
+   await api('operations.vacancy.save',{...payload,requestId:pending.id});
+   if(current())await loadVacancyTerms(no,epoch,fe,grant);
+  }catch(error){
+   if(current()){
+    if(error.code==='FIN_LOCKED')financeHide();
+    else feedback.textContent=error.message;
+   }
+  }finally{submit.disabled=false;}
+ };
+}
+async function loadRoomMoney(preloaded){if(!currentRoom||!roomContractAllowed||!financeGrant)return;const epoch=roomEpoch,fe=financeEpoch,grant=financeGrant,no=currentRoom;try{const v=preloaded||await api('room.finance',{room:no,grant});if(epoch!==roomEpoch||fe!==financeEpoch||grant!==financeGrant)return;const box=$('roomMoney');box.replaceChildren();box.className='room-data';if(v.status==='VACANT'){
+ await loadVacancyTerms(no,epoch,fe,grant);
+ return;
+}if(!v.finance){box.textContent='확인된 계약 금액 없음';return;}const tb=el('button','임대조건 변경·이력');tb.onclick=()=>openTerms(v.contract.id);box.append(tb);const f=v.finance,fmt=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR')+'원';const suffix=v.contract.rooms.length>1?' (계약 전체)':'';roomField(box,'보증금'+suffix,fmt(f.deposit));roomField(box,'월 임대료'+suffix,fmt(f.rent));roomField(box,'관리비',f.feeEnabled===false?'면제':fmt(f.fee));if(f.vat)roomField(box,'부가세 조건',f.vat);if(v.contract.rooms.length>1)box.append(el('p','복수 호실 계약 전체 금액입니다. 호실별 합산 금지.'));}catch(e){if(epoch!==roomEpoch||fe!==financeEpoch)return;if(e.code==='FIN_LOCKED')financeHide();$('roomStatus').textContent=e.message;}}
 </script><dialog id="contractEdit"><form id="contractEditForm"><h2>임차인·계약 관리</h2><label>정식 상호명<input id="editBusiness" maxlength="100" required></label><label>표시 상호명<input id="editShort" maxlength="30"></label><label>연락처<input id="editPhone" maxlength="40" type="tel"></label><button type="submit" id="tenantSave">임차인 저장</button><hr><p id="renewBase"></p><label>연장 기간(년)<input id="renewYears" type="number" min="1" max="30" value="2"></label><button type="button" id="renewSave">자동연장 등록</button><hr><h3>실제 퇴거 처리</h3><p id="moveRooms"></p><label>실제 퇴거일<input id="moveDate" type="date"></label><label>종료 사유<input id="moveReason" maxlength="200" value="퇴거 완료"></label><label><input id="moveConfirm" type="checkbox"> 모든 계약 호실의 인도 완료 확인</label><button type="button" id="moveSave">퇴거 완료 및 공실 전환</button><p>보증금 반환은 별도 처리합니다.</p><p id="editMessage" role="status"></p><button type="button" id="editClose">닫기</button></form></dialog><script>
 let editData=null,editRoom='',editBusy=false;
 async function openContractEdit(no){if(editBusy)return;editBusy=true;try{const v=await api('contract.edit.get',{room:no});if(currentRoom!==no)return;editData=v;editRoom=no;$('editBusiness').value=v.business;$('editShort').value=v.shortName;$('editPhone').value=v.phone;$('tenantSave').disabled=!v.tenantWrite;for(const id of ['editBusiness','editShort','editPhone'])$(id).disabled=!v.tenantWrite;$('renewBase').textContent='기존 만료일: '+(v.base||'미확인');$('renewYears').value=2;$('moveRooms').textContent='대상 호실: '+v.rooms.join(', ');$('moveDate').value='';$('moveConfirm').checked=false;$('moveReason').value='퇴거 완료';$('renewSave').disabled=!v.renewable;$('editMessage').textContent='';$('contractEdit').showModal();}catch(e){$('roomStatus').textContent=e.message}finally{editBusy=false}}
@@ -422,14 +509,26 @@ $('contractEditForm').onsubmit=e=>{e.preventDefault();if(!editData?.tenantWrite)
 
 let regData=null,regBusy=false,regRequest='',regEpoch=0;
 function resetRegistration(){regEpoch++;regData=null;regRequest='';$('regForm').reset();$('regRooms').replaceChildren();$('regTenant').replaceChildren();$('regMessage').textContent='';if($('regDialog').open)$('regDialog').close();}
-async function openRegistration(no){if(regBusy)return;if(!financeGrant){$('roomStatus').textContent='금액 열람 PIN 인증 후 다시 선택해 주세요.';return;}resetRegistration();const epoch=regEpoch;regBusy=true;try{const v=await api('contract.registration.options',{room:no,grant:financeGrant});if(epoch!==regEpoch||currentRoom!==no||!financeGrant)return;regData=v;regRequest=crypto.randomUUID();$('regTitle').textContent=v.type==='NEW'?'신규 계약 등록':'재계약 등록';for(const r of v.rooms){const l=el('label'),i=el('input');i.type='checkbox';i.value=r.id;i.checked=v.selected.includes(r.id);i.disabled=v.type==='RENEWAL';l.append(i,document.createTextNode(' '+r.no+'호'));$('regRooms').append(l);}const sel=$('regTenant');if(v.type==='RENEWAL'){sel.add(new Option(v.business,v.tenantId));sel.disabled=true;}else{sel.disabled=false;if(v.tenantWrite)sel.add(new Option('신규 임차인',''));for(const t of v.tenants)sel.add(new Option(t.business,t.id));}sel.onchange=()=>{$('regNew').hidden=!!sel.value||v.type==='RENEWAL';};sel.onchange();$('regStart').min=v.today;$('regStart').value=v.start||v.today;$('regStart').readOnly=v.type==='RENEWAL';$('regEnd').min=$('regStart').value;const f=v.finance||{};$('regDeposit').value=f.deposit??'';$('regRent').value=f.rent??'';$('regEnabled').checked=f.feeEnabled!==false;$('regFee').value=f.fee??20000;$('regVat').value=f.vat||'';$('regDialog').showModal();}catch(e){$('roomStatus').textContent=e.message;}finally{regBusy=false;}}
+async function openRegistration(no){
+ if(regBusy||currentRoom!==no)return;
+ if(!financeGrant){const screen=roomEpoch;return withFinancePin(()=>{if(currentRoom===no&&roomEpoch===screen)return openRegistration(no);});}resetRegistration();const epoch=regEpoch;regBusy=true;try{const v=await api('contract.registration.options',{room:no,grant:financeGrant});if(epoch!==regEpoch||currentRoom!==no||!financeGrant)return;regData=v;regRequest=crypto.randomUUID();$('regTitle').textContent=v.type==='NEW'?'신규 계약 등록':'재계약 등록';for(const r of v.rooms){const l=el('label'),i=el('input');i.type='checkbox';i.value=r.id;i.checked=v.selected.includes(r.id);i.disabled=v.type==='RENEWAL';l.append(i,document.createTextNode(' '+r.no+'호'));$('regRooms').append(l);}const sel=$('regTenant');if(v.type==='RENEWAL'){sel.add(new Option(v.business,v.tenantId));sel.disabled=true;}else{sel.disabled=false;if(v.tenantWrite)sel.add(new Option('신규 임차인',''));for(const t of v.tenants)sel.add(new Option(t.business,t.id));}sel.onchange=()=>{$('regNew').hidden=!!sel.value||v.type==='RENEWAL';};sel.onchange();$('regStart').min=v.today;$('regStart').value=v.start||v.today;$('regStart').readOnly=v.type==='RENEWAL';$('regEnd').min=$('regStart').value;const f=v.finance||{};$('regDeposit').value=f.deposit??'';$('regRent').value=f.rent??'';$('regEnabled').checked=f.feeEnabled!==false;$('regFee').value=f.fee??20000;$('regVat').value=f.vat||'';$('regDialog').showModal();}catch(e){
+ if(epoch!==regEpoch||currentRoom!==no)return;
+ const screen=roomEpoch;
+ if(!reopenFinanceFor(e,()=>{if(currentRoom===no&&roomEpoch===screen)return openRegistration(no);}))$('roomStatus').textContent=e.message;
+}finally{regBusy=false;}}
 $('regClose').onclick=()=>{if(!regBusy)resetRegistration();};$('regDialog').addEventListener('cancel',e=>{e.preventDefault();if(!regBusy)resetRegistration();});$('regEnabled').onchange=()=>{$('regFee').disabled=!$('regEnabled').checked;};
 $('regForm').onsubmit=async e=>{e.preventDefault();if(regBusy||!regData||!financeGrant)return;const v=regData,no=currentRoom,epoch=regEpoch;const rooms=[...$('regRooms').querySelectorAll('input:checked')].map(i=>i.value);if(!rooms.length){$('regMessage').textContent='호실을 선택해 주세요.';return;}const q={type:v.type,rooms,tenantId:$('regTenant').value,business:$('regBusiness').value,shortName:$('regShort').value,phone:$('regPhone').value,start:$('regStart').value,end:$('regEnd').value,deposit:Number($('regDeposit').value),rent:Number($('regRent').value),fee:Number($('regFee').value),feeEnabled:$('regEnabled').checked,vat:$('regVat').value,previousId:v.previousId,previousVersion:v.previousVersion,requestId:regRequest,grant:financeGrant};if(!confirm('계약을 등록하시겠습니까?'))return;regBusy=true;$('regSave').disabled=true;try{await api('contract.registration.save',q);if(epoch!==regEpoch)return;resetRegistration();await load();await openRoom(no);}catch(e){if(epoch===regEpoch)$('regMessage').textContent=e.message;}finally{regBusy=false;$('regSave').disabled=false;}};
 
 
 function resetTerms(){termsEpoch++;termsData=null;termsRequest='';$('termsForm').reset();for(const id of ['termsHistory','termsMessage','termsCompare'])$(id).textContent='';if($('termsDialog').open)$('termsDialog').close();}
 function termsCompare(){const old=termsData?.terms[0];if(!old)return;const fmt=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR')+'원';$('termsCompare').textContent='월세 '+fmt(old.rent)+' → '+fmt($('termsRent').value===''?null:Number($('termsRent').value));}
-async function openTerms(id){if(!financeGrant||termsBusy)return;resetTerms();const epoch=termsEpoch;termsBusy=true;try{const v=await api('contract.terms.get',{contractId:id,grant:financeGrant});if(epoch!==termsEpoch||!financeGrant)return;termsData={...v,id};termsRequest=crypto.randomUUID();const fmt=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR')+'원';for(const t of v.terms){const d=el('div');d.append(el('strong',t.date+(t.date>v.today?' (예정)':'')),el('p','보증금 '+fmt(t.deposit)+' / 월세 '+fmt(t.rent)),el('p','관리비 '+(t.feeEnabled===false?'면제':fmt(t.fee))+' / 부가세 '+t.vat));$('termsHistory').append(d);}const t=v.terms[0];$('termsFields').hidden=!v.writable||!t;if(t){$('termsDate').min=v.today;$('termsDate').value='';$('termsDeposit').value=t.deposit??'';$('termsRent').value=t.rent??'';$('termsFee').value=t.fee??'';$('termsEnabled').checked=t.feeEnabled===true;$('termsFee').disabled=!$('termsEnabled').checked;$('termsVat').value=t.vat;termsCompare();}$('termsDialog').showModal();}catch(e){if(epoch===termsEpoch)$('roomStatus').textContent=e.message;}finally{termsBusy=false;}}
+async function openTerms(id){
+ if(termsBusy||!currentRoom)return;
+ const no=currentRoom,screen=roomEpoch;
+ if(!financeGrant)return withFinancePin(()=>{if(currentRoom===no&&roomEpoch===screen)return openTerms(id);});
+resetTerms();const epoch=termsEpoch;termsBusy=true;try{const v=await api('contract.terms.get',{contractId:id,grant:financeGrant});if(epoch!==termsEpoch||!financeGrant)return;termsData={...v,id};termsRequest=crypto.randomUUID();const fmt=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR')+'원';for(const t of v.terms){const d=el('div');d.append(el('strong',t.date+(t.date>v.today?' (예정)':'')),el('p','보증금 '+fmt(t.deposit)+' / 월세 '+fmt(t.rent)),el('p','관리비 '+(t.feeEnabled===false?'면제':fmt(t.fee))+' / 부가세 '+t.vat));$('termsHistory').append(d);}const t=v.terms[0];$('termsFields').hidden=!v.writable||!t;if(t){$('termsDate').min=v.today;$('termsDate').value='';$('termsDeposit').value=t.deposit??'';$('termsRent').value=t.rent??'';$('termsFee').value=t.fee??'';$('termsEnabled').checked=t.feeEnabled===true;$('termsFee').disabled=!$('termsEnabled').checked;$('termsVat').value=t.vat;termsCompare();}$('termsDialog').showModal();}catch(e){
+ if(epoch===termsEpoch&&!reopenFinanceFor(e,()=>{if(currentRoom===no&&roomEpoch===screen)return openTerms(id);}))$('roomStatus').textContent=e.message;
+}finally{termsBusy=false;}}
 $('termsClose').onclick=()=>{if(!termsBusy)resetTerms();};$('termsDialog').addEventListener('cancel',e=>{e.preventDefault();if(!termsBusy)resetTerms();});$('termsRent').oninput=termsCompare;$('termsEnabled').onchange=()=>{$('termsFee').disabled=!$('termsEnabled').checked;};
 $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant||!termsData?.writable)return;const v=termsData,t=v.terms[0],epoch=termsEpoch,no=currentRoom;if(!t||!confirm('새 임대조건을 등록하시겠습니까?'))return;termsBusy=true;$('termsSave').disabled=true;try{await api('contract.terms.save',{contractId:v.id,previousTermId:t.id,effectiveDate:$('termsDate').value,deposit:Number($('termsDeposit').value),rent:Number($('termsRent').value),fee:Number($('termsFee').value),feeEnabled:$('termsEnabled').checked,vat:$('termsVat').value,reason:$('termsReason').value,requestId:termsRequest,grant:financeGrant});if(epoch!==termsEpoch)return;resetTerms();await openRoom(no);}catch(e){if(epoch===termsEpoch)$('termsMessage').textContent=e.message;}finally{termsBusy=false;$('termsSave').disabled=false;}};
 </script><script>
@@ -494,7 +593,10 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
   history.append(node('summary','취소 가능한 수납 '+cancellable.length+'건'));
   for(const receipt of cancellable)appendCancellation(history,receipt,requestedGrant,id);
   c.append(history);
- }cards.append(c);rowsForFilters.push({row:b,card:c});}applyFilters();if(!r.rows.length)cards.append(node('p','해당 월의 청구내역이 없습니다.'));}catch(e){if(id===epoch&&requestedGrant===financeGrant)msg.textContent=e.message||'조회 실패';}}
+ }cards.append(c);rowsForFilters.push({row:b,card:c});}applyFilters();if(!r.rows.length)cards.append(node('p','해당 월의 청구내역이 없습니다.'));}catch(e){
+ if(id!==epoch||requestedGrant!==financeGrant)return;
+ if(!reopenFinanceFor(e,()=>{if(!rp.hidden)return load();}))msg.textContent=e.message||'조회 실패';
+ }}
  function appendCancellation(card,receipt,grant,renderEpoch){
   const entry=node('div');
   const open=node('button',receipt.date+' · '+money(receipt.amount)+' 수납 취소');
@@ -544,10 +646,9 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
  }
  async function openEntry(b,c){if(busy||!guard())return;const old=c.querySelector('.receipt-registration-form');if(old){old.remove();return;}let entry;const startEpoch=epoch,startGrant=financeGrant;try{entry=await api('receipt.entry',{contractId:b.contractId,grant:startGrant});}catch(e){if(startEpoch===epoch&&startGrant===financeGrant)msg.textContent=e.message;return;}if(startEpoch!==epoch||startGrant!==financeGrant||rp.hidden)return;if(!entry.rows.length){msg.textContent='수납 대상 청구가 없습니다.';return;}const current=entry.rows[0];if(entry.month!==b.month){month.value=entry.month;await load();msg.textContent='최초 미납월로 이동했습니다. 해당 계약의 수납 등록을 다시 선택해 주세요.';return;}const form=node('form');form.className='receipt-form receipt-registration-form';form.append(node('p',`${entry.month} · 최초 미납월 우선`));const dateLabel=node('label','실제 입금일');const date=node('input');date.type='date';date.required=true;date.value=dateToday();dateLabel.append(date);form.append(dateLabel);const inputs=[];for(const i of current.items.filter(x=>x.balance>0&&['RENT','MAINT'].includes(x.type))){const l=node('label',(i.type==='RENT'?'임대료':'관리비')+' (잔액 '+money(i.balance)+')');const inp=node('input');inp.type='number';inp.min='0';inp.max=String(i.balance);inp.step='1';inp.value=String(i.balance);inp.inputMode='numeric';l.append(inp);form.append(l);inputs.push({id:i.id,input:inp});}if(!inputs.length){msg.textContent='이 청구에는 등록 가능한 임대료·관리비 잔액이 없습니다.';return;}const submit=node('button','수납 저장');submit.type='submit';form.append(submit);const cancel=node('button','닫기');cancel.type='button';cancel.onclick=()=>form.remove();form.append(cancel);const error=node('p');error.setAttribute('role','status');form.append(error);let pendingRequestId='',submittedPayload='';form.onsubmit=async e=>{e.preventDefault();if(busy)return;const lines=inputs.map(x=>({itemId:x.id,amount:Number(x.input.value)})).filter(x=>x.amount>0);if(!lines.length||lines.some(x=>!Number.isSafeInteger(x.amount))){error.textContent='수납금액을 확인해 주세요.';return;}if(!confirm(`${entry.month} 수납 ${money(lines.reduce((s,x)=>s+x.amount,0))}을 등록하시겠습니까?`))return;const payload=JSON.stringify({contractId:b.contractId,date:date.value,lines});if(submittedPayload&&submittedPayload!==payload){error.textContent='이전 저장 결과가 불확실합니다. 중복 수납 방지를 위해 화면을 다시 조회한 후 확인해 주세요.';return;}if(!pendingRequestId){pendingRequestId=crypto.randomUUID();submittedPayload=payload;}busy=true;submit.disabled=true;try{if(!financeGrant||startGrant!==financeGrant||startEpoch!==epoch||rp.hidden)throw Error('인증 상태가 변경되었습니다. 다시 조회해 주세요.');await api('receipt.save',{contractId:b.contractId,date:date.value,lines,requestId:pendingRequestId,grant:financeGrant});form.remove();month.value=await nextUnpaid(b.contractId);await load();}catch(ex){error.textContent=ex.message||'저장 실패';}finally{busy=false;submit.disabled=false;}};c.append(form);}
  document.getElementById('receiptNav').onclick=()=>{closeRoom();selectNav('receiptNav');status('');document.getElementById('more').hidden=true;document.getElementById('building').hidden=true;document.getElementById('summary').hidden=true;rp.hidden=false;if(!month.value)month.value=today();load();window.scrollTo(0,0);};
- document.getElementById('receiptReload').onclick=()=>{
-  if(!financeGrant){openFinancePin();return;}
-  load();
- };
+ document.getElementById('receiptReload').onclick=()=>withFinancePin(()=>{
+  if(!rp.hidden&&document.getElementById('receiptNav').getAttribute('aria-current')==='page')return load();
+ });
  document.addEventListener('dg:finance-visible',()=>{
   if(!rp.hidden&&document.getElementById('receiptNav').getAttribute('aria-current')==='page')load();
  });
@@ -682,6 +783,12 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       filters.append(button);
     }
     content.append(label,filters,output);
+    if(!financeGrant){
+      const unlock=el('button','보증금 이력 열람');
+      unlock.type='button';
+      unlock.onclick=()=>withFinancePin(()=>{if(!$('more').hidden&&selected==='contracts')return open('contracts');});
+      content.append(unlock);
+    }
     const roomLink=no=>{
       const button=el('button',no+'호');
       button.type='button';
@@ -819,6 +926,12 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     ].filter(Boolean).join(' · ')));
     group('점검 이력',data.inspections,row=>el('p',[facilityNames.get(row.facilityId),row.date,row.result,
       row.next?'다음 점검 '+row.next:'',row.note].filter(Boolean).join(' · ')));
+    if(!financeGrant){
+      const unlock=el('button','공사 금액 열람');
+      unlock.type='button';
+      unlock.onclick=()=>withFinancePin(()=>{if(!$('more').hidden&&selected==='maintenance')return open('maintenance');});
+      content.append(unlock);
+    }
     if(!data.facilityEdit)return;
     const disclosure=el('details',undefined,'operations-group');
     disclosure.append(el('summary','시설·공사 기록 추가'));
@@ -949,7 +1062,10 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     content.replaceChildren();
     monthBar.hidden=action!=='statement';
     for(const button of tabs.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.operation===action));
-    if(needsFinance&&!grant){message.textContent='상단 금액 표시에서 PIN 인증 후 다시 선택해 주세요.';return;}
+    if(needsFinance&&!grant){
+      message.textContent='금액 열람 인증이 필요합니다.';
+      return withFinancePin(()=>{if(!$('more').hidden&&id===generation)return open(action);});
+    }
     message.textContent='조회 중입니다…';
     request={key,id};
     try{
@@ -958,7 +1074,10 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       if(id!==generation||grant!==financeGrant||$('more').hidden)return;
       message.textContent='';
       render[action](data);
-    }catch(error){if(id===generation)message.textContent=error.message;}
+    }catch(error){
+      if(id===generation&&!reopenFinanceFor(error,()=>{if(!$('more').hidden)return open(action);}))
+        message.textContent=error.message;
+    }
     finally{if(request?.id===id)request=null;}
   }
   for(const button of tabs.querySelectorAll('button'))button.onclick=()=>open(button.dataset.operation);
