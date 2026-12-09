@@ -266,7 +266,7 @@ dialog button{margin-block:3px}
 .legend-rented{--swatch:#e6f0e9;--swatch-edge:#6c907a}
 .legend-demolition{--swatch:#f9e7c7;--swatch-edge:#a77a36}
 .legend-vacant{--swatch:var(--vacant-surface);--swatch-edge:var(--vacant-border)}
-</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.14</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login"><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">로그인 준비 중…</p><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><button id="refresh" type="button">현황 새로고침</button></div><div id="stats"></div><button id="openFloorPlan" class="open-floor-plan" type="button">층별 현황 보기</button></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 열람 PIN 인증 후 조회할 수 있습니다.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>전체 메뉴</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
+</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.15</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login"><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">로그인 준비 중…</p><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><button id="refresh" type="button">현황 새로고침</button></div><div id="stats"></div><button id="openFloorPlan" class="open-floor-plan" type="button">층별 현황 보기</button></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 열람 PIN 인증 후 조회할 수 있습니다.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>전체 메뉴</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
 <button type="button" data-operation="statement">월말 정산</button>
 <button type="button" data-operation="contracts">계약 현황</button>
 <button type="button" data-operation="maintenance">시설·공사</button>
@@ -666,6 +666,10 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
   if(fees.every(item=>item.balance===0))return '납부 완료';
   return fees.some(item=>item.paid>0)?'일부 납부':'미납';
  }
+ function rentVatText(parts){
+  return '공급가액 '+money(parts.net)+' · 부가세 '+money(parts.tax)+
+    (parts.unknown?' · 세구분 미확인 '+money(parts.unknown):'');
+ }
  function renderMonthTotals(rows){
   const totals=rentTotals(rows.flatMap(row=>row.items));
   const section=node('section');
@@ -680,9 +684,10 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
  function hide(){rp.hidden=true;clearReceiptRows();++epoch;msg.textContent='금액 열람 PIN 인증 후 조회할 수 있습니다.';}
  async function nextUnpaid(contractId){const r=await api('receipt.entry',{contractId,grant:financeGrant});return r.month||today();}
  function guard(){if(!financeGrant){cards.replaceChildren();msg.textContent='금액을 보려면 조회 버튼을 눌러 PIN으로 인증해 주세요.';return false;}return true;}
- async function load(){const id=++epoch;clearReceiptRows();if(!guard())return;const requestedGrant=financeGrant;msg.textContent='조회 중입니다…';try{const r=await api('receipt.list',{month:month.value||today(),grant:requestedGrant});if(id!==epoch||rp.hidden||requestedGrant!==financeGrant)return;displayedMonth=r.month;filters.hidden=!r.rows.length;if(r.rows.length)cards.append(renderMonthTotals(r.rows));for(const b of r.rows){const c=node('article');c.className='receipt-card';c.dataset.contractId=b.contractId;c.append(node('h3',(b.rooms.length?b.rooms.join('·')+'호 · ':'')+b.name));const rent=rentTotals(b.items);
+ async function load(){const id=++epoch;clearReceiptRows();if(!guard())return;const requestedGrant=financeGrant;msg.textContent='조회 중입니다…';try{const r=await api('receipt.list',{month:month.value||today(),grant:requestedGrant,vatBreakdown:true});if(id!==epoch||rp.hidden||requestedGrant!==financeGrant)return;displayedMonth=r.month;filters.hidden=!r.rows.length;if(r.rows.length)cards.append(renderMonthTotals(r.rows));for(const b of r.rows){const c=node('article');c.className='receipt-card';c.dataset.contractId=b.contractId;c.append(node('h3',(b.rooms.length?b.rooms.join('·')+'호 · ':'')+b.name));const rent=rentTotals(b.items);
  const balance=field('월세 미납액',money(rent.due));balance.classList.add('receipt-balance');
  c.append(balance,field('월세 청구액',money(rent.billed)),field('월세 수납액',money(rent.paid)),field('관리비 납부',maintenanceStatus(b.items)));
+ if(b.billedVat&&b.paidVat)c.append(node('p','청구 '+rentVatText(b.billedVat)+' / 수납 '+rentVatText(b.paidVat)));
  if(b.balance>0){const btn=node('button','수납 등록');btn.type='button';btn.onclick=()=>openEntry(b,c);c.append(btn);}const cancellable=b.cancellableReceipts||[];
  if(cancellable.length){
   const history=node('details');
@@ -817,15 +822,19 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     const selectedRows=data.rows.filter(row=>contractMatches(row,query)&&
       (!unpaidOnly||row.balance>0||row.priorBalance>0));
     const keys=['billed','paid','balance','priorBalance'];
-    return [['표시 합계','',...keys.map(key=>selectedRows.reduce((sum,row)=>sum+row[key],0)),''],
-      ...selectedRows.map(row=>[row.name,row.rooms.join(' · '),...keys.map(key=>row[key]),row.maintenanceStatus])];
+    const vatKeys=['net','tax','unknown'];
+    const vatCells=row=>['billedVat','paidVat'].flatMap(key=>vatKeys.map(part=>row[key]?.[part]??null));
+    const summary=vatCells({}).map((_,i)=>selectedRows.every(row=>vatCells(row)[i]!==null)?
+      selectedRows.reduce((sum,row)=>sum+vatCells(row)[i],0):null);
+    return [['표시 합계','',...keys.map(key=>selectedRows.reduce((sum,row)=>sum+row[key],0)),...summary,''],
+      ...selectedRows.map(row=>[row.name,row.rooms.join(' · '),...keys.map(key=>row[key]),...vatCells(row),row.maintenanceStatus])];
   }
   function statement(data){
     if(data.rows.some(row=>typeof row.maintenanceStatus!=='string')){
       content.append(el('p','월세 정산 화면을 사용하려면 서버를 업데이트해 주세요.'));
       return;
     }
-    const headers=['임차인','호실','월세 청구액','월세 수납액','월세 미납액','이전월 월세 미납','관리비 납부'];
+    const headers=['임차인','호실','월세 청구액','월세 수납액','월세 미납액','이전월 월세 미납','청구 공급가액','청구 부가세','청구 세구분 미확인','수납 공급가액','수납 부가세','수납 세구분 미확인','관리비 납부'];
     const controls=el('div',undefined,'statement-controls');
     const searchLabel=el('label','임차인·호실 검색'),search=el('input');
     search.type='search';search.autocomplete='off';search.placeholder='임차인 이름 또는 호실';
@@ -847,7 +856,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       results.replaceChildren();
       if(rows.length===1){results.append(el('p','표시할 정산 내역이 없습니다.'));button.disabled=true;return;}
       button.disabled=false;
-      results.append(table(headers,rows.map(row=>[...row.slice(0,2),...row.slice(2,6).map(fmt),row[6]])));
+      results.append(table(headers,rows.map(row=>[...row.slice(0,2),...row.slice(2,-1).map(value=>value===null?'—':fmt(value)),row.at(-1)])));
     }
     search.oninput=draw;
     unpaid.onchange=draw;
@@ -1171,7 +1180,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     request={key,id};
     try{
       // apiRaw avoids flushing the app's existing home/room read cache for these read-only views.
-      const data=await apiRaw('operations.'+action,{month:month.value,grant,rentOnly:action==='statement'});
+      const data=await apiRaw('operations.'+action,{month:month.value,grant,rentOnly:action==='statement',vatBreakdown:action==='statement'});
       if(id!==generation||grant!==financeGrant||$('more').hidden)return;
       message.textContent='';
       render[action](data);
