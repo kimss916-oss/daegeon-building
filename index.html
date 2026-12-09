@@ -450,7 +450,7 @@ $('finance').onclick=async()=>{
  try{await api('finance.lock');}catch(error){status('화면 숨김 완료 · 서버 잠금 재시도 필요');}
 };
 window.addEventListener('storage',event=>{
- if(event.key===key&&token&&event.newValue!==token){clear();void run(prepare);}
+ if(event.key===key&&token&&event.newValue!==token){location.reload();return;}
  if(event.key===financeVisibilityKey&&token&&event.newValue==='hidden')financeHide();
 });
 let currentRoom='',roomEpoch=0,roomContractAllowed=false;
