@@ -319,10 +319,12 @@ dialog button{margin-block:3px}
 .management-actions .management-destructive{background:white;color:#7c3232;border:1px solid #bfa0a0}
 .management-actions a[href^="tel:"]{padding:11px 14px;border-radius:8px;border:1px solid #b8c9be}
 .work-detail p{overflow-wrap:anywhere}.work-cards h3{margin:4px 0}
-</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.31</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login" hidden><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">접속 확인 중…</p><button id="retryHome" type="button" hidden>현황 다시 조회</button><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><div class="summary-actions"><button id="refresh" type="button">현황 새로고침</button><button id="openFloorPlan" type="button" aria-controls="building" aria-expanded="true">층별 현황 접기</button></div></div><div id="stats"></div></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 표시를 켜거나 조회를 눌러 주세요.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>운영 관리</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
+
+.maintenance-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}.maintenance-filters label{display:grid;gap:4px;min-width:0}.maintenance-filters :is(input,select){min-width:0;width:100%;min-height:44px;padding:6px;border:1px solid #b8c9be;border-radius:8px;font:inherit}.maintenance-toolbar h3{flex:1;margin:0}.work-detail{overflow-wrap:anywhere}
+</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.32</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login" hidden><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">접속 확인 중…</p><button id="retryHome" type="button" hidden>현황 다시 조회</button><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><div class="summary-actions"><button id="refresh" type="button">현황 새로고침</button><button id="openFloorPlan" type="button" aria-controls="building" aria-expanded="true">층별 현황 접기</button></div></div><div id="stats"></div></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 표시를 켜거나 조회를 눌러 주세요.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>운영 관리</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
 <button type="button" data-operation="statement">월말 정산</button>
 <button type="button" data-operation="contracts">계약 현황</button>
-<button type="button" data-operation="maintenance">시설·공사</button><button type="button" data-operation="vendors">업체 관리</button><button type="button" data-operation="expense">운영비</button><button type="button" data-operation="spendingTotal">총지출</button>
+<button type="button" data-operation="maintenance">유지보수 관리</button><button type="button" data-operation="vendors">업체 관리</button><button type="button" data-operation="expense">운영비</button><button type="button" data-operation="spendingTotal">총지출</button>
 <button type="button" data-operation="audit">수납 감사 이력</button>
 <button type="button" data-operation="export">업무 데이터 백업</button>
 </div>
@@ -1243,37 +1245,56 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       actions.append(evidenceButton('vendor',{id:row.id,title:row.name}));body.append(actions);list.append(card);
     }
   }
-  let maintenanceKind='work';
+  const workCategories=['방수','철거','전기','수도·배관','건축','도장','소모품 구매','기타'];
+  let maintenanceFilter={year:'',month:'',location:'',category:''};
   function maintenance(data){
     const vendorNames=new Map(data.vendors.map(v=>[v.id,v.name]));
-    const facilityNames=new Map(data.facilities.map(f=>[f.id,f.name]));
     const costs=new Map(data.costs.map(c=>[c.id,c]));
-    const toolbar=el('div',undefined,'management-actions maintenance-toolbar'),facilityList=el('div',undefined,'work-cards'),workList=el('div',undefined,'work-cards');
-    const facilityTab=el('button','시설'),workTab=el('button','공사');
-    toolbar.append(facilityTab,workTab);content.append(toolbar,facilityList,workList);
-    const facilityEditor=row=>recordEditor('시설 수정',[
-      ['name','시설명',row.name],['location','위치',row.location],['note','비고',row.note,'textarea']
-    ],fields=>api('operations.maintenance.edit',{kind:'facility',id:row.id,version:row.version,...fields}));
-    function facilityRow(row,archived){
-      const item=el('details',undefined,'work-card'),detail=el('div',undefined,'work-detail'),actions=el('div',undefined,'management-actions');
-      item.append(el('summary',[row.name,row.location].filter(Boolean).join(' · ')),detail);
-      if(row.note)detail.append(el('p',row.note));
-      const history=data.inspections.filter(record=>record.facilityId===row.id);
-      if(history.length){detail.append(el('h4','점검 이력'));for(const record of history)detail.append(el('p',[record.date,record.result,record.next?'다음 점검 '+record.next:'',record.note].filter(Boolean).join(' · ')));}
-      if(data.facilityEdit&&Number.isSafeInteger(row.version)){
-        if(!archived){
-          const edit=el('button','수정');edit.type='button';edit.onclick=()=>facilityEditor(row);actions.append(edit);
-          const inspect=el('button','점검 기록');inspect.type='button';inspect.onclick=()=>showRegistration('inspection',row.id);actions.append(inspect);
-        }
-        actions.append(recordState(archived?'복구':'삭제',archived?'시설을 복구할까요?':'이 시설을 보관함으로 이동할까요?','operations.facility.setActive',{id:row.id,active:archived,version:row.version}));
+    const toolbar=el('div',undefined,'management-actions maintenance-toolbar'),workList=el('div',undefined,'work-cards');
+    toolbar.append(el('h3','유지보수 내역'));content.append(toolbar);
+    const editor=(row={},cost)=>{
+      const fields=[['date','작업일자',row.date||data.today,'date'],['location','대상 위치',row.location||''],
+       ['category','분류',workCategories.includes(row.category)?row.category:'기타','select',workCategories.map(k=>[k,k])],
+       ['name','작업명',row.title],['detail','작업내용',row.detail,'textarea'],
+       ['vendorId','업체명',row.vendorId,'select',[['','선택 안 함'],...data.vendors.map(v=>[v.id,v.name])]],
+       ['note','비고',row.note,'textarea']];
+      if(data.costEdit)fields.splice(6,0,['total','총비용 (부가세 포함)',cost?.total,'money'],['landlord','임대인 부담금',cost?.landlord,'money'],['tenant','임차인 부담금',cost?.tenant,'money']);
+      return recordEditor(row.id?'유지보수 수정':'유지보수 등록',fields,(values,requestId)=>{
+        if(!values.location.trim())throw Error('공용부 또는 호실을 입력해 주세요.');
+        const {vendorId,...other}=values;
+        const payload={...other,kind:'work',ref:vendorId,vendorId,grant:financeGrant,requestId,id:row.id,version:row.version};
+        return api(row.id?'operations.maintenance.edit':'operations.maintenance.add',payload);
+      });
+    };
+    const purchases=el('button','기존 운영비');purchases.type='button';purchases.onclick=()=>open('expense');toolbar.append(purchases);
+    if(!financeGrant){const show=el('button','금액 열람');show.type='button';show.onclick=()=>withFinanceAccess(()=>open('maintenance'));toolbar.append(show);}
+    if(data.facilityEdit){const add=el('button','등록');add.type='button';add.onclick=()=>editor();toolbar.append(add);}
+    const filters=el('div',undefined,'maintenance-filters');
+    const filter=(key,label,options)=>{
+      const field=el('label',label),input=el(options?'select':'input');
+      if(options)for(const [value,name] of options){const option=el('option',name);option.value=value;input.append(option);}
+      input.value=maintenanceFilter[key];field.append(input);filters.append(field);
+      input.addEventListener(options?'change':'input',()=>{maintenanceFilter[key]=input.value;applyFilters();});
+    };
+    const years=[...new Set([data.today.slice(0,4),...data.works.map(row=>row.date?.slice(0,4)).filter(Boolean)])].sort().reverse();
+    filter('year','연도',[['','전체 연도'],...years.map(year=>[year,year+'년'])]);
+    filter('month','월',[['','전체 월'],...Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),i+1+'월'])]);
+    filter('location','대상 위치',null);
+    filter('category','분류',[['','전체 분류'],...workCategories.map(k=>[k,k]),['unclassified','미분류']]);
+    const summaryBar=el('div',undefined,'expense-summary'),empty=el('p','조건에 맞는 유지보수 내역이 없습니다.');
+    const workCards=[];content.append(filters,summaryBar,workList,empty);
+    function applyFilters(){
+      const search=maintenanceFilter.location.trim().toLowerCase();
+      let count=0,landlord=0,paid=0,unknown=0;
+      for(const {row,card,cost} of workCards){
+        const match=(!maintenanceFilter.year||row.date?.slice(0,4)===maintenanceFilter.year)&&(!maintenanceFilter.month||row.date?.slice(5,7)===maintenanceFilter.month)&&(!maintenanceFilter.category||(maintenanceFilter.category==='unclassified'?!row.category:row.category===maintenanceFilter.category))&&(!search||String(row.location||row.note||'').toLowerCase().includes(search));
+        card.hidden=!match;if(!match)continue;
+        count++;if(cost){paid+=Number(cost.paid||0);if(cost.landlord==null)unknown++;else landlord+=Number(cost.landlord);}
       }
-      detail.append(actions);return item;
+      summaryBar.replaceChildren(el('span',count+'건'));
+      if(financeGrant&&data.costs.length)summaryBar.append(el('strong','임대인 부담 '+fmt(landlord)+(unknown?' · 미입력 '+unknown+'건':'')),el('span','실제 지급 '+fmt(paid)));
+      empty.hidden=count>0;
     }
-    if(!data.facilities.length)facilityList.append(el('p','등록된 시설이 없습니다.'));
-    for(const row of data.facilities)facilityList.append(facilityRow(row,false));
-    if(data.archivedFacilities?.length){const archived=el('details',undefined,'operations-group');archived.append(el('summary','시설 보관함'));for(const row of data.archivedFacilities)archived.append(facilityRow(row,true));facilityList.append(archived);}
-    const selectKind=type=>{maintenanceKind=type;facilityList.hidden=type!=='facility';workList.hidden=type!=='work';facilityTab.setAttribute('aria-pressed',String(type==='facility'));workTab.setAttribute('aria-pressed',String(type==='work'));};
-    facilityTab.onclick=()=>selectKind('facility');workTab.onclick=()=>selectKind('work');selectKind(maintenanceKind);
     const workLogs=new Map();
     for(const log of data.logs||[]){
       if(!workLogs.has(log.workId))workLogs.set(log.workId,[]);
@@ -1281,16 +1302,22 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     }
     const activeWorks=data.works.filter(row=>row.status!=='ARCHIVED');
     const archivedWorks=data.works.filter(row=>row.status==='ARCHIVED');
-    workList.append(el('h3','최근 공사'));
-    if(!activeWorks.length)workList.append(el('p','등록된 공사가 없습니다.'));
     for(const row of activeWorks){
       const cost=costs.get(row.id),card=el('details',undefined,'work-card'),item=el('div',undefined,'work-detail');
       const summary=el('summary'),lines=el('span',undefined,'work-card-heading'),paid=el('b',cost?'지급 '+fmt(cost.paid):'');
-      lines.append(el('strong',row.title),el('span',[[(row.start||row.date),row.completed].filter(Boolean).filter((value,index,values)=>index===0||value!==values[0]).join(' ~ '),vendorNames.get(row.vendorId),workStatuses[row.status]||row.status].filter(Boolean).join(' · ')));
-      summary.append(lines,paid);card.append(summary,item);workList.append(card);
-      item.append(el('p',[row.note,
+      lines.append(el('strong',row.title),el('span',[[(row.start||row.date),row.completed].filter(Boolean).filter((value,index,values)=>index===0||value!==values[0]).join(' ~ '),row.location,row.category,vendorNames.get(row.vendorId),workStatuses[row.status]||row.status].filter(Boolean).join(' · ')));
+      summary.append(lines,paid);card.append(summary,item);workList.append(card);workCards.push({row,card,cost});
+      item.append(el('p',[row.detail,row.note,
         cost?.estimate!==''&&cost?.estimate!=null?'견적 '+fmt(cost.estimate):'',
         cost?.contract!==''&&cost?.contract!=null?'계약 '+fmt(cost.contract):''].filter(Boolean).join(' · ')));
+      const costsLine=el('p');
+      function showCosts(){
+        if(!cost)return;
+        const money=value=>value==null?'미입력':fmt(value);
+        const remaining=cost.landlord==null?'미확인':fmt(Math.max(0,Number(cost.landlord)-Number(cost.paid||0)));
+        costsLine.textContent=['총비용 '+money(cost.total),'임대인 부담 '+money(cost.landlord),'임차인 부담 '+money(cost.tenant),'실제 지급 '+fmt(cost.paid||0),'미지급 '+remaining].join(' · ');
+      }
+      if(cost){item.append(costsLine);showCosts();}
       const logs=workLogs.get(row.id)||[];
       if(logs.length){
         const history=el('details');
@@ -1301,15 +1328,11 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       if(data.facilityEdit&&Number.isSafeInteger(row.version)&&row.version>0)item.append(workUpdateForm(row,data.today));
       const actions=el('div',undefined,'management-actions');actions.append(evidenceButton('work',row));item.append(actions);
       if(data.facilityEdit&&Number.isSafeInteger(row.version)){
-        const edit=el('button','수정');edit.type='button';edit.onclick=()=>{
-          const fields=[['name','공사명',row.title],['date','공사 기록일',row.date,'date'],['vendorId','업체',row.vendorId,'select',[['','선택 안 함'],...data.vendors.map(v=>[v.id,v.name])]],['note','비고',row.note,'textarea']];
-          if(data.costEdit&&cost)fields.push(['estimate','견적액',cost.estimate,'money'],['contractAmount','계약액',cost.contract,'money']);
-          return recordEditor('공사 수정',fields,values=>api('operations.maintenance.edit',{kind:'work',id:row.id,version:row.version,grant:financeGrant,...values}));
-        };
+        const edit=el('button','수정');edit.type='button';edit.onclick=()=>editor(row,cost);
         actions.append(edit,recordState('삭제','이 공사를 보관함으로 이동할까요? 이미 지급한 금액은 총지출에 유지됩니다.','operations.work.setActive',{id:row.id,version:row.version,active:false}));
       }
       const payment=el('details',undefined,'operations-group'),paymentBody=el('div');
-      payment.append(el('summary','공사비 지급 내역'),paymentBody);item.append(payment);
+      payment.append(el('summary','지급 내역'),paymentBody);item.append(payment);
       let loaded=false;
       const loadPayment=async()=>{
         if(!payment.isConnected)return;
@@ -1318,7 +1341,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
           const grant=financeGrant;
           const result=await apiRaw('operations.expense',{workId:row.id,grant});
           if(!payment.isConnected||financeGrant!==grant)return;
-          loaded=true;paid.textContent='지급 '+fmt(result.expenses.reduce((sum,record)=>sum+Number(record.amount),0));
+          loaded=true;const totalPaid=result.expenses.reduce((sum,record)=>sum+Number(record.amount),0);paid.textContent='지급 '+fmt(totalPaid);if(cost){cost.paid=totalPaid;showCosts();applyFilters();}
           paymentBody.replaceChildren();expense(result,paymentBody,row,loadPayment);
         }catch(error){if(payment.isConnected){
           const retry=el('button','다시 조회');retry.type='button';retry.onclick=()=>withFinanceAccess(loadPayment);
@@ -1328,86 +1351,17 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       payment.addEventListener('toggle',()=>{if(payment.open&&!loaded)void withFinanceAccess(loadPayment);});
     }
     if(archivedWorks.length){
-      const archived=el('details',undefined,'operations-group');archived.append(el('summary','공사 보관함'));
+      const archived=el('details',undefined,'operations-group');archived.append(el('summary','유지보수 보관함'));
       for(const row of archivedWorks){const line=el('div',undefined,'management-actions');line.append(el('span',row.title));if(data.facilityEdit)line.append(recordState('복구','공사를 복구할까요?','operations.work.setActive',{id:row.id,version:row.version,active:true}));archived.append(line);}
       workList.append(archived);
     }
-    if(!financeGrant){
-      const unlock=el('button','공사 금액 열람');
-      unlock.type='button';
-      unlock.onclick=()=>withFinanceAccess(()=>{if(!$('more').hidden&&selected==='maintenance')return open('maintenance');});
-      content.append(unlock);
+    const legacy=[...data.facilities,...(data.archivedFacilities||[])];
+    if(legacy.length){
+      const records=el('details',undefined,'operations-group');records.append(el('summary','이전 시설 기록'));
+      for(const row of legacy)records.append(el('p',[row.name,row.location,row.note].filter(Boolean).join(' · ')));
+      content.append(records);
     }
-    if(!data.facilityEdit)return;
-    const disclosure=el('dialog');disclosure.setAttribute('aria-label','시설·공사 등록');
-    const registrationHeading=el('h2','등록');disclosure.append(registrationHeading);
-    const add=el('button','등록');add.type='button';add.onclick=()=>showRegistration(maintenanceKind);toolbar.append(add);
-    const form=el('form',undefined,'operations-form');
-    function field(label,input){
-      const wrapper=el('label',label);wrapper.append(input);form.append(wrapper);return wrapper;
-    }
-    const kind=el('select');
-    const options={facility:'시설',vendor:'업체',work:'공사',inspection:'점검'};
-    for(const [key,label] of Object.entries(options)){
-      const option=el('option',label);option.value=key;kind.append(option);
-    }
-    field('기록 종류',kind).hidden=true;
-    const name=el('input');name.maxLength=100;const nameRow=field('이름',name);
-    const detail=el('input');detail.maxLength=100;const detailRow=field('',detail);
-    const ref=el('select');const refRow=field('',ref);
-    const date=el('input');date.type='date';date.max=data.today;date.value=data.today;const dateRow=field('기록일',date);
-    const next=el('input');next.type='date';const nextRow=field('다음 점검일',next);
-    const estimate=el('input'),contractAmount=el('input');
-    for(const input of [estimate,contractAmount])configureWonInput(input);
-    const estimateRow=field('견적액',estimate),contractAmountRow=field('계약액',contractAmount);
-    const note=el('input');note.maxLength=200;field('비고',note);
-    const submit=el('button','저장'),close=el('button','닫기'),registrationActions=el('div',undefined,'management-actions');close.type='button';close.onclick=()=>disclosure.close();registrationActions.append(submit,close);form.append(registrationActions);
-    const response=el('p');response.setAttribute('role','status');form.append(response);
-    const setLabel=(label,text)=>{if(label.firstChild.nodeType===3)label.firstChild.remove();label.prepend(document.createTextNode(text));};
-    kind.onchange=()=>{
-      const type=kind.value,inspection=type==='inspection',work=type==='work';
-      nameRow.hidden=inspection;name.required=!inspection;
-      detailRow.hidden=work;detail.required=inspection;
-      setLabel(detailRow,inspection?'점검 결과':type==='vendor'?'전문 분야':'위치');
-      refRow.hidden=!inspection&&!work;ref.required=inspection;
-      setLabel(refRow,inspection?'시설':'업체');
-      ref.replaceChildren();
-      if(!inspection){const empty=el('option','선택 안 함');empty.value='';ref.append(empty);}
-      for(const row of inspection?data.facilities:work?data.vendors:[]){
-        const option=el('option',row.name);option.value=row.id;ref.append(option);
-      }
-      dateRow.hidden=!inspection&&!work;
-      nextRow.hidden=!inspection;
-      estimateRow.hidden=contractAmountRow.hidden=!work||!data.costEdit;
-    };
-    function showRegistration(type,id=''){
-      if(disclosure.open)return;
-      form.reset();pending=null;response.textContent='';kind.value=type;kind.onchange();if(id)ref.value=id;
-      registrationHeading.textContent=options[type]+' 등록';disclosure.showModal();
-    }
-    kind.onchange();
-    let pending=null;
-    const initialized=generation;
-    form.onsubmit=async event=>{
-      event.preventDefault();
-      if(submit.disabled||initialized!==generation||selected!=='maintenance')return;
-      const fields={kind:kind.value,name:nameRow.hidden?'':name.value,detail:detailRow.hidden?'':detail.value,
-        ref:refRow.hidden?'':ref.value,date:dateRow.hidden?'':date.value,next:nextRow.hidden?'':next.value,note:note.value,
-        estimate:estimateRow.hidden||estimate.value===''?null:wonInputValue(estimate),
-        contractAmount:contractAmountRow.hidden||contractAmount.value===''?null:wonInputValue(contractAmount),grant:financeGrant};
-      const fingerprint=JSON.stringify(fields);
-      if(pending&&pending.fingerprint!==fingerprint){response.textContent='이전 요청 결과를 먼저 다시 조회해 주세요.';return;}
-      if(!pending)pending={fingerprint,id:crypto.randomUUID()};
-      submit.disabled=true;
-      try{
-        await api('operations.maintenance.add',{...fields,requestId:pending.id});
-        if(initialized===generation&&selected==='maintenance'){disclosure.close();
-          request=null;await open('maintenance');
-        }
-      }catch(error){response.textContent=error.message;}
-      finally{submit.disabled=false;}
-    };
-    disclosure.append(form);content.append(disclosure);
+    applyFilters();
   }
   function audit(data){
     const headers=['처리 시각','구분','담당자','임차인·호실','금액','취소 사유'];
@@ -1570,7 +1524,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     request={key,id};
     try{
       // apiRaw avoids flushing the app's existing home/room read cache for these read-only views.
-      const data=await apiRaw('operations.'+(action==='spendingTotal'?'expense':action),{month:month.value,year:annualActions.has(action)?yearInput.value:undefined,grant,rentOnly:action==='statement',vatBreakdown:action==='statement'});
+      const data=await apiRaw('operations.'+(action==='spendingTotal'?'expense':action),{unified:action==='maintenance',month:month.value,year:annualActions.has(action)?yearInput.value:undefined,grant,rentOnly:action==='statement',vatBreakdown:action==='statement'});
       if(id!==generation||grant!==financeGrant||$('more').hidden)return;
       message.textContent='';
       render[action](data);
