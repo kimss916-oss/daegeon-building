@@ -286,7 +286,16 @@ dialog button{margin-block:3px}
 .legend-rented{--swatch:#e6f0e9;--swatch-edge:#6c907a}
 .legend-demolition{--swatch:#f9e7c7;--swatch-edge:#a77a36}
 .legend-vacant{--swatch:var(--vacant-surface);--swatch-edge:var(--vacant-border)}
-</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.28</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login" hidden><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">접속 확인 중…</p><button id="retryHome" type="button" hidden>현황 다시 조회</button><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><div class="summary-actions"><button id="refresh" type="button">현황 새로고침</button><button id="openFloorPlan" type="button" aria-controls="building" aria-expanded="true">층별 현황 접기</button></div></div><div id="stats"></div></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 표시를 켜거나 조회를 눌러 주세요.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>운영 관리</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
+
+.expense-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#e6f1eb;padding:14px;border-radius:12px;margin:0 0 12px}
+.expense-summary strong{font-size:1.18rem;font-variant-numeric:tabular-nums}
+.expense-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.expense-list li{border:1px solid #d8e0da;border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.expense-row-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.expense-row-heading b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.expense-list li p{margin:6px 0;color:#526158}
+.expense-list li button{min-height:44px;margin-top:4px}
+</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-brand"><h1>대건빌딩 임대관리</h1><small class="app-version">V1.14.29</small></div><button id="finance" type="button" hidden aria-label="금액 표시" aria-pressed="false" title="금액 표시"><span class="finance-label" aria-hidden="true">금액</span><span id="financeState" class="finance-state" aria-hidden="true">숨김</span></button><button id="out" hidden>로그아웃</button></div></header><main><section id="login" hidden><h2>Google 계정 로그인</h2><p>등록된 Google 계정만 이용할 수 있습니다.</p><div id="google"></div><button id="retry">로그인 다시 준비</button></section><p id="status" role="status" aria-live="polite">접속 확인 중…</p><button id="retryHome" type="button" hidden>현황 다시 조회</button><div id="app" hidden><section id="summary" hidden><div class="summary-heading"><h2>호실 현황</h2><div class="summary-actions"><button id="refresh" type="button">현황 새로고침</button><button id="openFloorPlan" type="button" aria-controls="building" aria-expanded="true">층별 현황 접기</button></div></div><div id="stats"></div></section><section id="building" hidden><div class="floor-heading"><h2>층별 현황</h2><small class="floor-legend" aria-label="녹색은 임대·사용 중, 황색은 철거 중, 파란색은 공실"><span class="legend-rented">임대·사용</span><span class="legend-demolition">철거</span><span class="legend-vacant">공실</span></small></div><div id="floors"></div></section><section id="detail" hidden><h2 id="roomTitle"></h2><p id="roomInfo"></p><div id="roomContract"></div><div id="roomActions" class="room-actions"></div><div id="roomMoney"></div><p id="roomStatus" role="status"></p><button id="closeDetail">닫기</button></section><section id="receiptPanel" hidden aria-label="수납 관리"><h2>수납 관리</h2><p id="receiptMessage" role="status">금액 표시를 켜거나 조회를 눌러 주세요.</p><div class="receipt-bar"><label>조회월 <input id="receiptMonth" type="month"></label><button type="button" id="receiptReload">조회</button></div><div class="receipt-filters" id="receiptFilters" hidden><label class="receipt-search">임차인·호실 검색<input id="receiptSearch" type="search" autocomplete="off" placeholder="임차인 이름 또는 호실"></label><label class="receipt-unpaid"><input id="receiptUnpaidOnly" type="checkbox"> 미납만 보기</label></div><div id="receiptCards"></div></section><section id="more" hidden><h2>운영 관리</h2><div id="operationsTabs" class="operations-tabs" role="group" aria-label="관리 메뉴">
 <button type="button" data-operation="statement">월말 정산</button>
 <button type="button" data-operation="contracts">계약 현황</button>
 <button type="button" data-operation="maintenance">시설·공사</button><button type="button" data-operation="expense">지출 내역</button>
@@ -540,7 +549,7 @@ function openLeaseDocuments(room,contractId,screen){
  const grant=financeGrant;
  return openRecordFiles({heading:room+'호 임대차계약서',label:'계약서',parent:$('roomActions'),current:()=>roomEpoch===screen&&financeGrant===grant,request:(action,data)=>api('contract.documents.'+action,{room,contractId,grant,...data})});
 }
-async function openRecordFiles({heading,label:documentLabel,parent,current,request}){
+async function openRecordFiles({heading,label:documentLabel,parent,current,request,detachAllowed=false}){
  const dialog=el('dialog'),title=el('h2',heading);
  const message=el('p',documentLabel+' 조회 중…'),list=el('div'),view=el('div'),close=el('button','닫기');
  let url='',busy=false;
@@ -553,11 +562,20 @@ async function openRecordFiles({heading,label:documentLabel,parent,current,reque
  document.addEventListener('dg:finance-hidden',hide,{once:true,signal:listeners.signal});
  dialog.addEventListener('close',()=>{listeners.abort();revoke();dialog.remove();},{once:true});
  const error=e=>{if(active())message.textContent=e.message||documentLabel+'를 처리하지 못했습니다.';};
- function showFiles(files){
+ function showFiles(files,writable){
   list.replaceChildren();
   if(!files.length)list.append(el('p',documentLabel+' 없음'));
   for(const file of files){
    const line=el('p'),open=el('button',file.name+' 열람');open.type='button';line.append(open);list.append(line);
+   if(detachAllowed&&writable){
+    const detach=el('button','첨부 해제');detach.type='button';line.append(detach);
+    detach.onclick=async()=>{
+     if(busy||!active()||!confirm(file.name+' 파일을 이 기록에서 해제할까요?'))return;
+     busy=true;detach.disabled=true;
+     try{await request('detach',{documentId:file.id});if(!active())return;files.splice(files.indexOf(file),1);revoke();view.replaceChildren();showFiles(files,writable);message.textContent='첨부 해제 완료';}
+     catch(e){error(e);}finally{busy=false;detach.disabled=false;}
+    };
+   }
    open.onclick=async()=>{
     if(busy||!active())return;
     busy=true;open.disabled=true;message.textContent='파일을 불러오는 중입니다…';
@@ -576,7 +594,7 @@ async function openRecordFiles({heading,label:documentLabel,parent,current,reque
  }
  try{
   const data=await request('list');if(!active())return;
-  const files=data.documents;showFiles(files);message.textContent='';
+  const files=data.documents;showFiles(files,data.writable);message.textContent='';
   if(!data.writable)return;
   const form=el('form'),label=el('label',documentLabel+' (PDF·JPG·PNG, 최대 8MB)'),input=el('input'),submit=el('button',documentLabel+' 등록');
   input.type='file';input.required=true;input.accept='.pdf,.jpg,.jpeg,.png';label.append(input);form.append(label,submit);close.before(form);
@@ -590,11 +608,30 @@ async function openRecordFiles({heading,label:documentLabel,parent,current,reque
     if(!active())return;
     const result=await request('upload',{name:file.name,mime:file.type,base64:dataUrl.split(',')[1]});if(!active())return;
     if(!files.some(file=>file.id===result.document.id))files.push(result.document);
-    showFiles(files);form.reset();message.textContent=documentLabel+' 등록 완료';
+    showFiles(files,data.writable);form.reset();message.textContent=documentLabel+' 등록 완료';
    }catch(e){error(e);}finally{busy=false;submit.disabled=false;}
   };
  }catch(e){error(e);}
 }
+function configureWonInput(input){
+ input.type='text';input.inputMode='numeric';
+ const format=()=>{
+  const cursor=input.selectionStart??input.value.length;
+  const before=input.value.slice(0,cursor).replace(/[^0-9]/g,'').length;
+  const digits=input.value.replace(/[^0-9]/g,'');
+  const value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  if(input.value!==value){
+   input.value=value;let position=0,seen=0;
+   while(position<value.length&&seen<before){if(value[position]!==',')seen++;position++;}
+   input.setSelectionRange(position,position);
+  }
+  input.setCustomValidity(digits&&!Number.isSafeInteger(Number(digits))?'금액이 너무 큽니다.':'');
+ };
+ input.addEventListener('input',event=>{if(!event.isComposing)format();});
+ input.addEventListener('compositionend',format);
+ format();
+}
+function wonInputValue(input){return Number(input.value.replace(/,/g,''));}
 async function loadVacancyTerms(no,epoch,fe,grant){
  const current=()=>epoch===roomEpoch&&fe===financeEpoch&&grant===financeGrant&&currentRoom===no;
  const box=$('roomMoney');
@@ -611,8 +648,7 @@ async function loadVacancyTerms(no,epoch,fe,grant){
  const form=el('form',undefined,'operations-form');
  function amountField(label,value){
   const wrapper=el('label',label),input=el('input');
-  input.type='number';input.min='0';input.step='1';input.inputMode='numeric';
-  input.value=value==null?'':String(value);
+  input.value=value==null?'':String(value);configureWonInput(input);
   wrapper.append(input);form.append(wrapper);return input;
  }
  const deposit=amountField('예상 보증금 (원)',result.deposit);
@@ -625,8 +661,8 @@ async function loadVacancyTerms(no,epoch,fe,grant){
  form.onsubmit=async event=>{
   event.preventDefault();
   if(!current()||submit.disabled)return;
-  const payload={room:no,grant,version:result.version,deposit:deposit.value===''?null:Number(deposit.value),
-    rent:rent.value===''?null:Number(rent.value)};
+  const payload={room:no,grant,version:result.version,deposit:deposit.value===''?null:wonInputValue(deposit),
+    rent:rent.value===''?null:wonInputValue(rent)};
   const key=JSON.stringify(payload);
   if(pending&&pending.key!==key){feedback.textContent='이전 저장 결과를 확인하려면 호실을 다시 열어 주세요.';return;}
   if(!pending)pending={key,id:crypto.randomUUID()};
@@ -1116,7 +1152,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     button.onclick=()=>withFinanceAccess(()=>{
       if(!button.isConnected||$('more').hidden)return;
       const grant=financeGrant;
-      return openRecordFiles({heading:row.title+' 증빙',label:'첨부파일',parent:content,current:()=>button.isConnected&&!$('more').hidden&&financeGrant===grant,request:(action,data)=>api('operations.evidence.'+action,{kind,recordId:row.id,grant,...data})});
+      return openRecordFiles({heading:row.title+' 증빙',label:'첨부파일',detachAllowed:true,parent:content,current:()=>button.isConnected&&!$('more').hidden&&financeGrant===grant,request:(action,data)=>api('operations.evidence.'+action,{kind,recordId:row.id,grant,...data})});
     });
     return button;
   }
@@ -1195,7 +1231,7 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
     const date=el('input');date.type='date';date.max=data.today;date.value=data.today;const dateRow=field('기록일',date);
     const next=el('input');next.type='date';const nextRow=field('다음 점검일',next);
     const estimate=el('input'),contractAmount=el('input');
-    for(const input of [estimate,contractAmount]){input.type='number';input.min='0';input.step='1';input.inputMode='numeric';}
+    for(const input of [estimate,contractAmount])configureWonInput(input);
     const estimateRow=field('견적액',estimate),contractAmountRow=field('계약액',contractAmount);
     const note=el('input');note.maxLength=200;field('비고',note);
     const submit=el('button','저장');form.append(submit);
@@ -1225,8 +1261,8 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
       if(submit.disabled||initialized!==generation||selected!=='maintenance')return;
       const fields={kind:kind.value,name:nameRow.hidden?'':name.value,detail:detailRow.hidden?'':detail.value,
         ref:refRow.hidden?'':ref.value,date:dateRow.hidden?'':date.value,next:nextRow.hidden?'':next.value,note:note.value,
-        estimate:estimateRow.hidden||estimate.value===''?null:Number(estimate.value),
-        contractAmount:contractAmountRow.hidden||contractAmount.value===''?null:Number(contractAmount.value),grant:financeGrant};
+        estimate:estimateRow.hidden||estimate.value===''?null:wonInputValue(estimate),
+        contractAmount:contractAmountRow.hidden||contractAmount.value===''?null:wonInputValue(contractAmount),grant:financeGrant};
       const fingerprint=JSON.stringify(fields);
       if(pending&&pending.fingerprint!==fingerprint){response.textContent='이전 요청 결과를 먼저 다시 조회해 주세요.';return;}
       if(!pending)pending={fingerprint,id:crypto.randomUUID()};
@@ -1296,40 +1332,72 @@ $('termsForm').onsubmit=async e=>{e.preventDefault();if(termsBusy||!financeGrant
   let expenseWorkId='';
   function expense(data){
     const amountText=value=>Number(value).toLocaleString('ko-KR')+'원';
-    content.append(el('p','실제 지급 합계 '+amountText(data.expenses.reduce((sum,row)=>sum+Number(row.amount),0))));
-    for(const row of data.expenses){
-      const entry=el('article',undefined,'operations-group');
-      entry.append(el('strong',row.title),el('p',[row.date,expenseCategories[row.category]||row.category,amountText(row.amount),row.work,row.note].filter(Boolean).join(' · ')));
-      entry.append(evidenceButton('expense',row));
-      content.append(entry);
+    const summary=el('div',undefined,'expense-summary');
+    summary.append(el('span','실제 지급 합계 · '+data.expenses.length+'건'),el('strong',amountText(data.expenses.reduce((sum,row)=>sum+Number(row.amount),0))));
+    content.append(summary);
+    let editRecord=null;
+    function expenseStateButton(row,active){
+      const button=el('button',active?'복구':'취소');button.type='button';
+      button.onclick=async()=>{
+        if(!confirm(active?'이 지출을 복구할까요?':'이 지출을 취소하고 월별 합계에서 제외할까요?'))return;
+        button.disabled=true;
+        try{await api('operations.expense.setActive',{id:row.id,version:row.version,active,grant:financeGrant});if(button.isConnected&&selected==='expense')await open('expense');}
+        catch(e){message.textContent=e.message;}
+        finally{button.disabled=false;}
+      };
+      return button;
     }
+    const list=el('ul',undefined,'expense-list');
+    for(const row of data.expenses){
+      const entry=el('li'),heading=el('div',undefined,'expense-row-heading');
+      heading.append(el('strong',row.title),el('b',amountText(row.amount)));
+      entry.append(heading,el('p',[row.date,expenseCategories[row.category]||row.category,row.work].filter(Boolean).join(' · ')));
+      if(row.note)entry.append(el('p',row.note));
+      entry.append(evidenceButton('expense',row));
+      if(data.writable){
+        const edit=el('button','수정');edit.type='button';entry.append(edit);
+        edit.onclick=()=>{editRecord=row;title.value=row.title;date.value=row.date;category.value=row.category;amount.value=amountText(row.amount).replace('원','');note.value=row.note||'';work.disabled=true;headingForm.textContent='지출 수정';submit.textContent='수정 저장';resetEdit.hidden=false;title.focus();};
+        entry.append(expenseStateButton(row,false));
+      }
+
+      list.append(entry);
+    }
+    if(data.expenses.length)content.append(list);
     if(!data.expenses.length)content.append(el('p','이 달에 등록된 지출이 없습니다.'));
     if(!data.writable)return;
+    if(data.cancelled?.length){
+      const archived=el('details',undefined,'operations-group');archived.append(el('summary','취소된 지출 '+data.cancelled.length+'건'));
+      for(const row of data.cancelled){const line=el('p',[row.date,row.title,amountText(row.amount)].join(' · '));line.append(expenseStateButton(row,true));archived.append(line);}
+      content.append(archived);
+    }
     const form=el('form',undefined,'operations-form');
     function field(label,input){const wrapper=el('label',label);wrapper.append(input);form.append(wrapper);return input;}
     const date=field('지급일',el('input'));date.type='date';date.required=true;date.max=data.today;date.value=data.today;
     const title=field('지출 이름',el('input'));title.required=true;title.maxLength=120;
     const category=field('분류',el('select'));
     for(const [value,label] of Object.entries(expenseCategories)){const o=el('option',label);o.value=value;category.append(o);}
-    const amount=field('실제 지급액 (원)',el('input'));amount.type='number';amount.required=true;amount.min='1';amount.step='1';
+    const amount=field('실제 지급액 (원)',el('input'));configureWonInput(amount);amount.required=true;
     const work=field('연결 공사',el('select'));const none=el('option','연결 안 함');none.value='';work.append(none);
     for(const job of data.works){const o=el('option',job.title);o.value=job.id;work.append(o);}
     if(expenseWorkId&&data.works.some(job=>job.id===expenseWorkId)){work.value=expenseWorkId;category.value='REPAIR';}
     expenseWorkId='';
     const note=field('비고',el('textarea'));note.maxLength=500;
-    const submit=el('button','지출 저장');submit.type='submit';const status=el('p');status.setAttribute('role','status');form.append(submit,status);
+    const headingForm=el('h3','지출 등록');
+    const submit=el('button','지출 저장');submit.type='submit';const status=el('p');status.setAttribute('role','status');
+    const resetEdit=el('button','수정 닫기');resetEdit.type='button';resetEdit.hidden=true;resetEdit.onclick=()=>open('expense');form.append(submit,resetEdit,status);
     let pending;
     form.onsubmit=async event=>{
       event.preventDefault();if(submit.disabled)return;
-      const fields={date:date.value,title:title.value,category:category.value,amount:Number(amount.value),workId:work.value,note:note.value};
+      const fields={date:date.value,title:title.value,category:category.value,amount:wonInputValue(amount),workId:work.value,note:note.value};
+      if(fields.amount<1){status.textContent='실제 지급액을 1원 이상 입력해 주세요.';return;}
       const fingerprint=JSON.stringify(fields);
       if(!pending||pending.fingerprint!==fingerprint)pending={fingerprint,id:crypto.randomUUID()};
       submit.disabled=true;status.textContent='저장 중…';
-      try{await api('operations.expense.save',{...fields,requestId:pending.id,grant:financeGrant});if(selected==='expense'&&form.isConnected&&!$('more').hidden){month.value=fields.date.slice(0,7);await open('expense');}}
+      try{await api(editRecord?'operations.expense.update':'operations.expense.save',{...fields,requestId:pending.id,id:editRecord?.id,version:editRecord?.version,grant:financeGrant});if(selected==='expense'&&form.isConnected&&!$('more').hidden){month.value=fields.date.slice(0,7);await open('expense');}}
       catch(error){status.textContent=error.message;}
       finally{submit.disabled=false;}
     };
-    content.append(el('h3','지출 등록'),form);
+    content.append(headingForm,form);
   }
   const render={statement,contracts,maintenance,audit,expense,export:exportData};
   async function open(action){
