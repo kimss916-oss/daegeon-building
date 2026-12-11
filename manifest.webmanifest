@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "대건빌딩 임대관리",
+  "short_name": "대건빌딩",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4ee",
+  "theme_color": "#124737",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
